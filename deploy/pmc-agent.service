@@ -1,0 +1,18 @@
+[Unit]
+Description=PMC Agent Copilot Service (FastAPI + React)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/pmc-agent-copilot
+EnvironmentFile=/opt/pmc-agent-copilot/.env
+ExecStart=/opt/pmc-agent-copilot/.venv/bin/python -m uvicorn pmc_agent_demo.server:app --host 127.0.0.1 --port 8008 --workers 1
+Restart=always
+RestartSec=3
+MemoryMax=384M
+CPUQuota=120%
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

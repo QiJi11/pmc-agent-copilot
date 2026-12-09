@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-sider-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>智联 PMC Pro · 工厂缺料预警与紧急插单智能体</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="pro-layout" id="pro-layout">
+    <!-- Ant Design Pro 经典可折叠侧边导航栏 -->
+    <aside class="pro-sider" id="pro-sider" aria-label="系统导航菜单">
+      <div class="sider-brand">
+        <div class="antd-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/>
+            <path d="M12 22V12M21 7l-9 5-9-5"/>
+          </svg>
+        </div>
+        <div class="sider-brand-text">
+          <span class="sider-title">智联 PMC Pro</span>
+          <span class="sider-ver">AntD Pro · FDE</span>
+        </div>
+      </div>
+
+      <nav class="sider-menu">
+        <button type="button" class="sider-item is-active" data-nav="overview">
+          <svg class="sider-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+          <span class="sider-label">监控分析台</span>
+        </button>
+
+        <button type="button" class="sider-item" data-nav="protable">
+          <svg class="sider-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+          </svg>
+          <span class="sider-label">齐套预警表</span>
+        </button>
+
+        <button type="button" class="sider-item" data-nav="copilot">
+          <svg class="sider-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span class="sider-label">AI 插单协同</span>
+        </button>
+
+        <button type="button" class="sider-item" data-nav="approvals">
+          <svg class="sider-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+          <span class="sider-label">主管审批中心</span>
+          <span class="sider-badge" id="sider-approval-badge">0</span>
+        </button>
+
+        <div class="sider-divider"></div>
+
+        <button type="button" class="sider-item" data-nav="excel">
+          <svg class="sider-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>
+          </svg>
+          <span class="sider-label">仓库 Excel 台账</span>
+        </button>
+
+        <button type="button" class="sider-item" data-nav="ops">
+          <svg class="sider-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.82 1 1.48 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span class="sider-label">FDE 运维 / 模型</span>
+        </button>
+      </nav>
+
+      <!-- 三座数据孤岛实时连通探针 -->
+      <div class="sider-probes" aria-label="三座工厂数据源连通状态">
+        <div class="sider-probes-title">三源孤岛连通探针</div>
+        <span class="probe-pill" id="probe-erp"><i class="dot"></i><span class="probe-name">ERP SQLite</span></span>
+        <span class="probe-pill" id="probe-excel"><i class="dot"></i><span class="probe-name">仓库 Excel</span></span>
+        <span class="probe-pill" id="probe-json"><i class="dot"></i><span class="probe-name">采购/微信流</span></span>
+        <span class="probe-pill" id="probe-llm"><i class="dot"></i><span id="probe-llm-text" class="probe-name">确定性引擎</span></span>
+      </div>
+    </aside>
+
+    <!-- 右侧主体区 -->
+    <div class="pro-main-shell">
+      <!-- AntD GlobalHeader -->
+      <header class="global-header">
+        <div class="header-left">
+          <button type="button" class="antd-icon-btn" id="btn-collapse-sider" title="折叠/展开侧边栏" aria-label="折叠或展开侧边栏">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 12h18M3 6h18M3 18h12"/>
+            </svg>
+          </button>
+          <nav class="antd-breadcrumb" aria-label="面包屑">
+            <span>定智厂数智中枢</span>
+            <span class="crumb-sep">/</span>
+            <strong>PMC 缺料预警与插单指挥台</strong>
+          </nav>
+          <span class="antd-tag antd-tag-blue">基准日 <span id="base-date-label">2026-12-07</span></span>
+        </div>
+
+        <div class="header-right">
+          <label class="antd-role-box">
+            <span class="role-prefix">视角</span>
+            <select id="role-select" aria-label="切换操作角色">
+              <option value="planner_assistant">跟单员（仅提单/测403）</option>
+              <option value="pmc_manager">PMC 主管（可审批执行）</option>
+              <option value="viewer">只读访客</option>
+            </select>
+          </label>
+          <button type="button" class="antd-btn antd-btn-default" id="btn-sider-theme" title="切换 AntD Pro 经典亮白/深蓝侧栏">亮白侧栏</button>
+          <button type="button" class="antd-btn antd-btn-default" id="btn-open-excel">Excel 台账</button>
+          <button type="button" class="antd-btn antd-btn-default" id="btn-open-ops">FDE 运维</button>
+          <button type="button" class="antd-btn antd-btn-text" id="btn-reset-sandbox">重置演示</button>
+        </div>
+      </header>
+
+      <!-- AntD Steps 4 步演示条 -->
+      <section class="antd-steps-bar" aria-label="远程会议 4 步演练脚本">
+        <div class="steps-track">
+          <span class="antd-tag antd-tag-geekblue">3 分钟演练</span>
+          <button type="button" class="step-btn" id="step-1-btn" data-step="1">
+            <span class="step-num">1</span>
+            <span>注入供应商微信延期</span>
+          </button>
+          <span class="step-line" aria-hidden="true"></span>
+          <button type="button" class="step-btn" id="step-2-btn" data-step="2">
+            <span class="step-num">2</span>
+            <span>早班三源齐套巡检</span>
+          </button>
+          <span class="step-line" aria-hidden="true"></span>
+          <button type="button" class="step-btn" id="step-3-btn" data-step="3">
+            <span class="step-num">3</span>
+            <span>对话评估紧急插单</span>
+          </button>
+          <span class="step-line" aria-hidden="true"></span>
+          <button type="button" class="step-btn" id="step-4-btn" data-step="4">
+            <span class="step-num">4</span>
+            <span>主管审批催料闭环</span>
+          </button>
+        </div>
+        <div id="walkthrough-hint" class="walkthrough-hint">按 1~4 步串联演示（延期→巡检→插单→审批）</div>
+      </section>
+
+      <!-- 画布内容区 -->
+      <main class="pro-content">
+        <!-- AntD StatisticCard 四宫格 -->
+        <section class="stat-grid" aria-label="工厂齐套核心指标">
+          <article class="antd-stat-card">
+            <div class="stat-top">
+              <div>
+                <div class="stat-title">在制 ERP 批次</div>
+                <div class="stat-num tabular" id="kpi-total">0</div>
+              </div>
+              <div class="stat-viz" id="spark-orders" aria-hidden="true"></div>
+            </div>
+            <div class="stat-footer" id="kpi-ready-sub">齐套可排 0 批</div>
+          </article>
+
+          <article class="antd-stat-card">
+            <div class="stat-top">
+              <div>
+                <div class="stat-title">缺料阻断（红灯）</div>
+                <div class="stat-num stat-num-danger tabular" id="kpi-blocked">0</div>
+              </div>
+              <div class="stat-viz" id="spark-shortage" aria-hidden="true"></div>
+            </div>
+            <div class="stat-footer">优先触发催料或紧急补购</div>
+          </article>
+
+          <article class="antd-stat-card">
+            <div class="stat-top">
+              <div>
+                <div class="stat-title">临期风险（黄灯）</div>
+                <div class="stat-num stat-num-warn tabular" id="kpi-at-risk">0</div>
+              </div>
+              <div class="stat-viz" id="spark-line-bar" aria-hidden="true"></div>
+            </div>
+            <div class="stat-footer">采购缓冲 ≤ 1 天 · 实时盯防</div>
+          </article>
+
+          <article class="antd-stat-card">
+            <div class="stat-top">
+              <div>
+                <div class="stat-title">全厂物料齐套率</div>
+                <div class="stat-num stat-num-primary tabular"><span id="kpi-rate">0</span><small>%</small></div>
+              </div>
+              <div class="stat-ring-wrap" id="kpi-ring-svg" aria-hidden="true"></div>
+            </div>
+            <div class="stat-footer" id="kpi-pending-cards">待主管审批 0 张</div>
+          </article>
+        </section>
+
+        <!-- 主工作区：左 ProCard 洞察 + ProTable / 右 AntD X Copilot + HITL -->
+        <div class="workspace-grid">
+          <div class="col-left">
+            <!-- AntD ProCard 多维洞察卡片 -->
+            <section class="antd-card" id="insight-card">
+              <div class="antd-card-head">
+                <div class="antd-tabs-bar" role="tablist" aria-label="供需可视化与采购微信流">
+                  <button type="button" role="tab" aria-selected="true" class="subtab-btn active" data-feed-tab="charts">
+                    物料 ATP 供需 &amp; 产线负荷
+                  </button>
+                  <button type="button" role="tab" aria-selected="false" class="subtab-btn" data-feed-tab="wechat">
+                    微信群异常时间轴 <span class="antd-pill-mini" id="feed-wechat-count">2</span>
+                  </button>
+                  <button type="button" role="tab" aria-selected="false" class="subtab-btn" data-feed-tab="po">
+                    在途采购单
+                  </button>
+                  <button type="button" role="tab" aria-selected="false" class="subtab-btn" data-feed-tab="outbound">
+                    已发催料回执
+                  </button>
+                </div>
+              </div>
+
+              <!-- 默认子页：AntV G2 风格物料 ATP 供需对比条图 + 产线负荷 -->
+              <div id="insight-charts-pane" class="insight-split">
+                <div class="atp-chart-box">
+                  <div class="subpanel-cap">关键物料需求 vs 现货/在途 ATP（点击直达 Excel 台账）</div>
+                  <div id="atp-chart-host"></div>
+                </div>
+                <div class="line-load-box">
+                  <div class="subpanel-cap">产线未来 3 日排程负荷</div>
+                  <div class="line-load-strip" id="line-load-strip" aria-label="产线未来3日工时负荷"></div>
+                </div>
+              </div>
+
+              <!-- 异常流子页容器（保留 #feed-panel-body） -->
+              <div id="feed-panel-wrap" hidden>
+                <div id="feed-panel-body" class="feed-list"></div>
+              </div>
+            </section>
+
+            <!-- AntD ProTable：早班三源齐套预警大盘 -->
+            <section class="antd-card" id="protable-card">
+              <div class="antd-card-head protable-toolbar">
+                <div>
+                  <h2 id="inspection-table-caption">早班三源齐套预警大盘</h2>
+                  <p class="panel-desc">按交期与优先级扣减 ERP BOM、仓库 Excel 真实行号与在途 PO</p>
+                </div>
+                <div class="antd-segmented" role="group" aria-label="按风险状态筛选工单">
+                  <button type="button" class="filter-chip active" data-filter="ALL">全部</button>
+                  <button type="button" class="filter-chip" data-filter="BLOCKED_SHORTAGE">缺料阻断</button>
+                  <button type="button" class="filter-chip" data-filter="AT_RISK_DELAY">延期风险</button>
+                  <button type="button" class="filter-chip" data-filter="READY">齐套可排</button>
+                </div>
+              </div>
+
+              <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="inspection-table-caption">
+                <table id="inspection-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">批次 / 客户</th>
+                      <th scope="col">产品 / 交期与产线</th>
+                      <th scope="col">齐套率</th>
+                      <th scope="col">状态</th>
+                      <th scope="col">三源阻断根因</th>
+                      <th scope="col">操作</th>
+                    </tr>
+                  </thead>
+                  <tbody id="inspection-tbody"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+
+          <!-- 右栏：Ant Design X 风格 AI Copilot & HITL 审批 -->
+          <aside class="col-right">
+            <section class="antd-card panel-collab">
+              <div class="antd-card-head collab-head">
+                <div class="right-tabs" role="tablist" aria-label="智能体协同与人机审批">
+                  <button type="button" role="tab" aria-selected="true" class="tab-btn active" id="tab-chat-btn">
+                    PMC 智能体协同
+                  </button>
+                  <button type="button" role="tab" aria-selected="false" class="tab-btn" id="tab-approvals-btn">
+                    HITL 审批卡片 <span class="badge-count" id="approval-badge">0</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 页签 1：AntD X 对话协同台 -->
+              <div id="pane-chat" class="tab-pane active">
+                <div class="quick-prompts">
+                  <button type="button" class="prompt-chip" data-prompt="早班全厂巡检：哪些批次缺料，怎么处理？">早班巡检汇报</button>
+                  <button type="button" class="prompt-chip" data-prompt="广州客户紧急插单30套衣柜，2026-12-09交货能不能排？">30套衣柜插单评估</button>
+                  <button type="button" class="prompt-chip" data-prompt="批次 B2026-1208 为什么阻断？缺什么料？">定位 B2026-1208</button>
+                </div>
+
+                <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+
+                <form id="chat-form" class="chat-input-bar">
+                  <input
+                    type="text"
+                    id="chat-input"
+                    placeholder="提问例如：紧急插单 30 套衣柜 2026-12-09 交货能不能排？"
+                    autocomplete="off"
+                    aria-label="向 PMC 智能体提问"
+                  >
+                  <button type="submit" class="antd-btn antd-btn-primary" id="chat-send-btn">发送</button>
+                </form>
+              </div>
+
+              <!-- 页签 2：HITL 审批中心 -->
+              <div id="pane-approvals" class="tab-pane" hidden>
+                <div id="approvals-role-alert" class="antd-alert antd-alert-info"></div>
+                <div id="approvals-list" class="approvals-list"></div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- 1. 仓库 Excel 真实读写弹窗 -->
+  <dialog id="excel-dialog" closedby="any" aria-labelledby="excel-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <div>
+          <h1 id="excel-dialog-title">仓库物料 Excel 台账（warehouse_inventory.xlsx）</h1>
+          <p class="dialog-sub">直接通过 openpyxl 原子读写物理 .xlsx 文件，改数或上传立即重算全厂齐套率</p>
+        </div>
+        <button type="button" class="antd-btn antd-btn-default" data-close-dialog="excel-dialog" aria-label="关闭弹窗">关闭</button>
+      </div>
+
+      <div class="excel-toolbar">
+        <a class="antd-btn antd-btn-default" href="/api/silos/excel/download" download="warehouse_inventory.xlsx">下载真实 .xlsx</a>
+        <form id="excel-upload-form" class="upload-inline">
+          <input type="file" id="excel-file-input" accept=".xlsx" aria-label="选择要上传的 .xlsx 库存表">
+          <button type="submit" class="antd-btn antd-btn-primary">上传覆盖 .xlsx</button>
+        </form>
+      </div>
+
+      <div class="table-wrapper" tabindex="0" role="region" aria-label="Excel 库存明细">
+        <table id="excel-table">
+          <thead>
+            <tr>
+              <th scope="col">Excel 行号</th>
+              <th scope="col">物料编码</th>
+              <th scope="col">物料名称 / 规格</th>
+              <th scope="col">库区</th>
+              <th scope="col">安全水位</th>
+              <th scope="col">现有库存（可改）</th>
+              <th scope="col">操作</th>
+            </tr>
+          </thead>
+          <tbody id="excel-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 2. FDE 部署运维与模型切换弹窗 -->
+  <dialog id="ops-dialog" closedby="any" aria-labelledby="ops-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <div>
+          <h1 id="ops-dialog-title">FDE 私有化部署运维 &amp; 模型路由面板</h1>
+          <p class="dialog-sub">支持本地 Ollama / OpenAI 兼容 / 纯确定性规则三模热切换与异常无感降级</p>
+        </div>
+        <button type="button" class="antd-btn antd-btn-default" data-close-dialog="ops-dialog" aria-label="关闭弹窗">关闭</button>
+      </div>
+
+      <div class="ops-grid">
+        <form id="llm-config-form" class="ops-card">
+          <h3>大模型接入配置（切换需 PMC 主管权限）</h3>
+          <div class="form-grid">
+            <label>
+              <span>运行模式</span>
+              <select id="ops-provider">
+                <option value="deterministic">deterministic（确定性规则，零依赖）</option>
+                <option value="ollama">ollama（内网私有化大模型）</option>
+                <option value="openai_compat">openai_compat（兼容 OpenAI 接口）</option>
+              </select>
+            </label>
+            <label>
+              <span>超时阈值（秒）</span>
+              <input type="number" id="ops-timeout" min="0.5" max="60" step="0.5" value="6">
+            </label>
+            <label>
+              <span>Ollama 地址</span>
+              <input type="url" id="ops-ollama-url" placeholder="http://127.0.0.1:11434">
+            </label>
+            <label>
+              <span>Ollama 模型</span>
+              <input type="text" id="ops-ollama-model" placeholder="qwen2.5:7b">
+            </label>
+            <label>
+              <span>OpenAI 兼容 Base URL</span>
+              <input type="url" id="ops-openai-url" placeholder="https://api.example.com/v1">
+            </label>
+            <label>
+              <span>OpenAI 兼容模型</span>
+              <input type="text" id="ops-openai-model" placeholder="gpt-4o-mini">
+            </label>
+          </div>
+          <div class="ops-actions">
+            <button type="submit" class="antd-btn antd-btn-primary">保存配置并探活</button>
+            <span id="ops-health-msg" class="ops-health-msg"></span>
+          </div>
+        </form>
+
+        <div class="ops-card">
+          <div class="ops-card-head-row">
+            <h3>Docker 私有化部署命令</h3>
+            <button type="button" class="antd-btn antd-btn-default antd-btn-sm" id="btn-copy-docker">复制命令</button>
+          </div>
+          <pre class="code-box" id="docker-cmd-text">docker compose up -d
+# 含本地 Ollama 私有模型一并拉起：
+docker compose --profile local-llm up -d</pre>
+          <h3>三源数据文件状态</h3>
+          <div id="ops-silo-summary" class="ops-silo-summary"></div>
+        </div>
+      </div>
+
+      <div class="ops-card">
+        <h3>不可篡改操作审计日志（最近 30 条）</h3>
+        <div class="table-wrapper table-wrapper-short" tabindex="0" role="region" aria-label="系统审计日志">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">时间</th>
+                <th scope="col">角色</th>
+                <th scope="col">动作</th>
+                <th scope="col">目标</th>
+                <th scope="col">结果</th>
+                <th scope="col">详情</th>
+              </tr>
+            </thead>
+            <tbody id="audit-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 3. 工单 BOM 溯源详情弹窗 -->
+  <dialog id="order-dialog" closedby="any" aria-labelledby="order-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <div>
+          <h1 id="order-dialog-title">批次齐套核算与三源溯源详情</h1>
+          <p class="dialog-sub" id="order-dialog-sub"></p>
+        </div>
+        <button type="button" class="antd-btn antd-btn-default" data-close-dialog="order-dialog" aria-label="关闭弹窗">关闭</button>
+      </div>
+      <div id="order-dialog-body"></div>
+    </div>
+  </dialog>
+
+  <!-- 无障碍状态通知 + AntD Notification 样式顶层 Toast -->
+  <p class="visually-hidden">系统操作状态通知</p>
+  <div id="status-live" class="visually-hidden" aria-live="polite"></div>
+  <div id="toast-region" class="toast-region" popover="manual" role="region" aria-label="系统通知"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

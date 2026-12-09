@@ -1,0 +1,35 @@
+services:
+  pmc-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pmc-agent-copilot
+    ports:
+      - "${PMC_PORT:-8088}:8088"
+    environment:
+      PMC_PORT: "8088"
+      PMC_BASE_DATE: "${PMC_BASE_DATE:-2026-12-07}"
+      PMC_DATA_DIR: "/app/pmc_agent_demo/data"
+      LLM_PROVIDER: "${LLM_PROVIDER:-deterministic}"
+      OLLAMA_URL: "${OLLAMA_URL:-http://ollama:11434}"
+      OLLAMA_MODEL: "${OLLAMA_MODEL:-qwen2.5:7b}"
+      OPENAI_BASE_URL: "${OPENAI_BASE_URL:-}"
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+      OPENAI_MODEL: "${OPENAI_MODEL:-gpt-4o-mini}"
+      LLM_TIMEOUT_SEC: "${LLM_TIMEOUT_SEC:-6.0}"
+    volumes:
+      - ./data:/app/pmc_agent_demo/data
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: pmc-ollama
+    profiles: ["local-llm"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  ollama_models:

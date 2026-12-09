@@ -1,0 +1,377 @@
+/* Ant Design 5 补充微调样式 */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  background: #f5f5f5;
+}
+
+body {
+  overflow-wrap: break-word;
+}
+
+.pmc-root-layout {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+html.pmc-is-mobile {
+  scroll-padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+}
+
+.pmc-logo-box {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.pmc-logo-box.is-light {
+  border-bottom-color: #f0f0f0;
+}
+
+.pmc-logo-badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #1677ff 0%, #36cfc9 100%);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.pmc-sider-probes {
+  margin: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 12px;
+}
+
+.pmc-sider-probes:not(.is-light) .ant-badge-status-text {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.pmc-sider-probes.is-light {
+  background: #fafafa;
+  border-color: #f0f0f0;
+  color: rgba(0, 0, 0, 0.85);
+}
+
+.tabular-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.agent-bubble-pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+  font-family: inherit;
+  line-height: 1.6;
+}
+
+@keyframes pmc-cursor-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.pmc-stream-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 14px;
+  margin-left: 3px;
+  vertical-align: text-bottom;
+  background-color: #1677ff;
+  border-radius: 1px;
+  animation: pmc-cursor-blink 0.85s steps(1, end) infinite;
+}
+
+.pmc-entity-link {
+  color: #1677ff;
+  background: #e6f4ff;
+  border: 1px solid #91caff;
+  border-radius: 4px;
+  padding: 0 5px;
+  margin: 0 2px;
+  font-size: inherit;
+  font-family: inherit;
+  font-weight: 500;
+  line-height: 1.45;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  vertical-align: baseline;
+  transition: all 0.15s;
+}
+
+.pmc-entity-link:hover {
+  background: #1677ff;
+  color: #ffffff;
+  border-color: #1677ff;
+}
+
+.pmc-row-highlight > td {
+  background: #e6f4ff !important;
+  transition: background 0.3s;
+}
+
+.pmc-card-highlight {
+  border-color: #1677ff !important;
+  box-shadow: 0 0 0 2px rgba(22, 119, 255, 0.18);
+  background: #f0f7ff !important;
+}
+
+/* SQL 键值结构化建单表单卡片（容器查询自适应，一眼看清零截断） */
+.pmc-kv-form {
+  container-type: inline-size;
+  container-name: kvform;
+  background: #ffffff;
+  border: 1px solid #93c5fd;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(22, 119, 255, 0.08);
+}
+
+.pmc-kv-form-done {
+  border-color: #86efac;
+  box-shadow: 0 2px 10px rgba(22, 163, 74, 0.1);
+}
+
+.pmc-kv-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  background: #f0f6ff;
+  border-bottom: 1px solid #dbeafe;
+}
+
+.pmc-kv-form-done .pmc-kv-header {
+  background: #f0fdf4;
+  border-bottom-color: #dcfce7;
+}
+
+.pmc-kv-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 14px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  font-weight: 500;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.pmc-kv-hint-ok {
+  background: #f0fdf4;
+  color: #14532d;
+}
+
+.pmc-kv-hint-warn {
+  background: #fffbeb;
+  color: #78350f;
+}
+
+.pmc-kv-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.pmc-kv-row-full {
+  grid-column: 1 / -1;
+}
+
+@container kvform (min-width: 580px) {
+  .pmc-kv-grid:not(.pmc-kv-grid-compact) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pmc-kv-row-full {
+    grid-column: 1 / -1;
+  }
+}
+
+.pmc-kv-row {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid #e2e8f0;
+  border-right: 1px solid #e2e8f0;
+  min-width: 0;
+}
+
+.pmc-kv-key {
+  width: 96px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2328;
+  background: #f1f5f9;
+  border-right: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.pmc-kv-val {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  font-size: 14px;
+  color: #0f172a;
+  background: #ffffff;
+}
+
+.pmc-kv-val .ant-input,
+.pmc-kv-val .ant-input-number-input,
+.pmc-kv-val .ant-select-selection-item,
+.pmc-kv-val .ant-input-number-group-addon {
+  font-size: 14px !important;
+  color: #0f172a !important;
+}
+
+.pmc-kv-val .ant-input-number-group-addon {
+  white-space: nowrap;
+  background: #f8fafc;
+  color: #334155 !important;
+  font-weight: 500;
+}
+
+.pmc-kv-val-static {
+  font-size: 14px;
+  color: #0f172a;
+  font-weight: 500;
+  padding: 8px 12px;
+  line-height: 1.5;
+}
+
+.pmc-kv-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #f8fafc;
+}
+
+/* 快捷提问条（桌面自动换行，手机端单行横向滑动不溢出） */
+.pmc-quick-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* 移动端固定底部 5 项导航栏 */
+.pmc-mobile-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 950;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid #e2e8f0;
+  padding: 4px max(4px, env(safe-area-inset-left, 0px)) max(6px, env(safe-area-inset-bottom, 0px)) max(4px, env(safe-area-inset-right, 0px));
+  box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.06);
+}
+
+.pmc-mobile-nav-item {
+  appearance: none;
+  border: none;
+  background: transparent;
+  min-height: 46px;
+  padding: 4px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #475569;
+  cursor: pointer;
+}
+
+.pmc-mobile-nav-item-active {
+  color: #1677ff;
+  font-weight: 600;
+}
+
+@media (max-width: 767px) {
+  .ant-card-head-wrapper {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 0;
+  }
+
+  .ant-card-head-title {
+    padding: 0 !important;
+    white-space: normal !important;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .ant-card-extra {
+    margin-inline-start: 0 !important;
+    padding: 0 !important;
+  }
+
+  .ant-card-body {
+    padding: 12px !important;
+  }
+
+  .pmc-quick-strip {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .pmc-quick-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* 防止 iOS / 微信内置浏览器聚焦输入框时自动放大 */
+  .ant-input,
+  .ant-input-number-input,
+  .ant-select-selection-item,
+  .ant-input-affix-wrapper > input.ant-input {
+    font-size: 16px !important;
+  }
+
+  .pmc-mobile-role-select .ant-select-selection-item {
+    font-size: 13px !important;
+  }
+
+  .pmc-kv-key {
+    width: 80px;
+    padding: 8px;
+    font-size: 13.5px;
+  }
+
+  .pmc-kv-val {
+    padding: 6px 8px;
+  }
+
+  .pmc-kv-footer .ant-btn {
+    min-height: 44px;
+    font-size: 14.5px;
+    flex: 1 1 130px;
+  }
+}
