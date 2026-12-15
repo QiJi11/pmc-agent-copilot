@@ -2,7 +2,6 @@
 
 面向定制家居与离散制造工厂生产计划（PMC）场景的智能体系统：打通 **ERP SQLite 工单库**、**真实仓库 Excel 台账（`.xlsx`）** 与 **采购在途/通知群异常流** 三座数据孤岛，实现「缺料风险实时预警、急单产能齐套试算、关键动作不越权替代、主管审批闭环、私有化一键部署」。
 
-- **在线体验**：[https://nuboai.xyz/pmc/](https://nuboai.xyz/pmc/)
 - **技术栈**：`React 18` + `Vite 6` + `Ant Design 5` + `ECharts 5` ｜ `Python 3.12` + `FastAPI` + `Uvicorn` + `Pydantic v2` + `openpyxl` + `SQLite`
 
 ---
