@@ -70,15 +70,31 @@ flowchart LR
 
 ## 4. 一分钟本地启动与部署
 
-### 方式一：本地 Python 启动（开箱即用，无外网/无密钥可运行）
+### 方式一：本地 Python 启动（安装依赖后，确定性模式无需外部模型或密钥）
+
+使用 Python 3.12，在仓库根目录执行。首次安装依赖通常需要网络；仓库已包含前端构建产物，体验界面无需另装 Node.js。
+
+Linux / macOS：
 
 ```bash
-pip install -r requirements.txt
-cp .env.example .env
-python -m uvicorn pmc_agent_demo.server:app --host 127.0.0.1 --port 8088
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+LLM_PROVIDER=deterministic python -m uvicorn pmc_agent_demo.server:app --host 127.0.0.1 --port 8088
 ```
 
-浏览器打开：`http://127.0.0.1:8088`
+Windows PowerShell（无需修改全局脚本执行策略）：
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+$env:LLM_PROVIDER = 'deterministic'
+.\.venv\Scripts\python.exe -m uvicorn pmc_agent_demo.server:app --host 127.0.0.1 --port 8088
+```
+
+浏览器打开：`http://127.0.0.1:8088`，也可访问 `http://127.0.0.1:8088/api/health` 检查后端健康状态。
+
+直接启动 Python 时，运行配置从进程环境变量读取，不会自动加载 `.env`；需要调整 `LLM_PROVIDER` 等设置时请在启动前设置环境变量。下面的 Compose 方式才使用 `.env` 做变量替换。
 
 ### 方式二：Docker Compose 一键私有化部署（支持挂载本地 Ollama）
 
@@ -93,7 +109,7 @@ docker compose up -d --build
 
 ```bash
 cd pmc_agent_demo/frontend
-npm install
+npm ci
 npm run dev       # 本地热更新 (5173)
 npm run build     # 编译输出至 ../static/dist
 ```
@@ -101,7 +117,7 @@ npm run build     # 编译输出至 ../static/dist
 ### 运行完整自动化测试
 
 ```bash
-pytest -v pmc_agent_demo/tests/test_pmc_agent.py
+python -m pytest -v pmc_agent_demo/tests/test_pmc_agent.py
 ```
 
 ---
